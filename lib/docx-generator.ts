@@ -742,7 +742,7 @@ export function generateWordDocument(data: AnswerData): Document {
         new Paragraph({
           children: [
             new TextRun({
-              text: "Walsworth",
+              text: lawFirmName.toUpperCase() || "[LAW FIRM NAME]",
               size: 24,
               bold: true,
             }),
@@ -753,7 +753,7 @@ export function generateWordDocument(data: AnswerData): Document {
         new Paragraph({
           children: [
             new TextRun({
-              text: "ONE CITY BOULEVARD WEST, FIFTH FLOOR",
+              text: address || "[Address]",
               size: 24,
             }),
           ],
@@ -763,17 +763,7 @@ export function generateWordDocument(data: AnswerData): Document {
         new Paragraph({
           children: [
             new TextRun({
-              text: "ORANGE, CALIFORNIA 92868-3677",
-              size: 24,
-            }),
-          ],
-          alignment: AlignmentType.CENTER,
-          spacing: { line: 240, before: 0, after: 0 },
-        }),
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: "Tel  (714) 634-2522  •  Fax (714) 634-0686",
+              text: `Telephone: ${phone || "[Phone Number]"}  •  Facsimile: ${fax || "[Fax Number]"}`,
               size: 24,
             }),
           ],
